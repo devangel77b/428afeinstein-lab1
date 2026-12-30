@@ -1,0 +1,263 @@
+\documentclass[reprint,amsmath,amssymb,aps,twoside]{revtex4-2} % for editor use only
+
+% For initial submission use these lines
+%\documentclass[amsmath,amssymb,aps,endfloats,linenumbers]{revtex4-2}
+
+
+
+% DO NOT CHANGE THINGS BELOW HERE
+\usepackage{graphicx}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{dcolumn}
+\usepackage{bm}
+\usepackage{siunitx}
+%\usepackage{tikz,pgfplots}
+\sisetup{separate-uncertainty=true, multi-part-units=single}
+\usepackage[colorlinks,allcolors=blue]{hyperref}
+\usepackage{cleveref}
+\crefname{equation}{}{}
+\crefname{figure}{Fig.}{Figs.}
+\crefname{table}{Table}{Tables}
+\usepackage{svg}
+\svgpath{{./figures}}
+\makeatletter
+\def\blfootnote{\xdef\@thefnmark{}\@footnotetext}
+\makeatother
+
+
+
+
+% set PDF metadata
+% AUTHORS EDIT THIS PART
+\hypersetup{%
+pdftitle={Predicting projectile motion using marble launchers}, % full title here
+pdfauthor={Andrew Feinstein, Aaditya Shettigar, Nikitas Komnenos}, % full author list here
+}
+
+
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[RE,RO]{J S\&E \textbf{3}, xx--xx (2027)} % FOR EDITOR ONLY
+\fancyhead[LO]{Feinstein \emph{et al}} % if many authors
+%\fancyhead[LO]{John and Dee} % if short enough to list all authors
+\fancyhead[LE]{Predicting projectile motion} % full or short title depending on what fits
+%\fancyhead[LE}{Several species of small furry animals gathered together in a cave and grooving with a pict} % might be too long
+%\fancyhead[LE]{Several species grooving} % might be a short version of the title that fits
+\fancyfoot[C]{\thepage}
+\fancypagestyle{mytitlepage}{
+\fancyhf{}
+\fancyhead[C]{Journal of Science \& Engineering \textbf{3}, xx--xx (2027)} % FOR EDITOR ONLY
+\fancyfoot[C]{\thepage}
+\fancyfoot[L]{\scriptsize\copyright\ 2027 J S\&E \href{https://creativecommons.org/licenses/by-nc/4.0/}{CC-BY-NC 4.0}}
+}
+
+
+\begin{document}
+\setcounter{page}{4} % FOR EDITOR USE ONLY
+%\linenumbers % FOR EDITOR USE ONLY
+
+% AUTHORS EDIT THIS PART
+\title{Predicting projectile motion using marble launchers}
+\author{Andrew Feinstein}
+%\altaffiliation{Manalapan High School} % use for non S&E authors
+\author{Aaditya Shettigar}
+\author{Nikitas Komnenos}
+\email[Contact author: ]{428afeinstein@frhsd.com} % use FRHSD address
+% For S&E authors
+\affiliation{Science \& Engineering Magnet Program, \href{https://manalapan.frhsd.com/}{Manalapan High School}, Englishtown, NJ 07726 USA}
+%\date{\today}
+\received{13 May 2026} % FOR EDITOR USE ONLY
+%\revised[revised~]{13 May 2026} % FOR EDITOR USE ONLY
+\accepted[accepted~]{13 May 2026} % FOR EDITOR USE ONLY
+\published[published~]{13 May 2026} % FOR EDITOR USE ONLY
+
+
+
+% AUTHORS PUT YOUR MANUSCRIPT IN BELOW HERE
+\begin{abstract}
+    Projectiles are used in many aspects of daily life. Things such as firearms, cannons, and arrows have been used for long periods of time, so a way to predict the motion of a bullet or other projectile would be very helpful for future reference. This led people such as Tartaglia to create models to determine how these projectiles would travel, resulting in his model In this lab, we tested shooting marbles at different angles in order to find the most optimal angle measure -- which we found to be about \ang{45} -- that resulted in the greatest distance traveled.
+
+%\vspace{1em} % Add space before DOI
+%\noindent DOI: \href{https://doi.org/10.64804/xxxxxx}{10.64808/xxxxxx}
+\end{abstract}
+
+% For revtex format this will not print on the article page but will be used in setting 
+% the journal metadata so include keywords. Lowercase unless they are acronyms or proper nouns
+% and pick keywords that will actually help people find your work properly. 
+\keywords{kinematics, pop, time series}
+
+\maketitle\thispagestyle{mytitlepage}
+\blfootnote{\\\emph{Published by the Journal of Science \& Engineering under the terms of the \href{https://creativecommons.org/licenses/by-nc/4.0/}{Creative Commons Attribution-NonCommercial 4.0 International} license. Further distribution of this work must maintain attribution to the author(s) and the published article's title, journal citation, and DOI.}}
+
+%The current column width is \the\columnwidth
+\section{Introduction}
+        Projectile motion is the two dimensional movement of an object launched into the air. As projectiles have been used in many ways for centuries, people have naturally attempted to predict their path of motion. One of those people was Tartaglia (Tartaglia, bk. 1, fol. 7v), who predicted that a \ang{45} launch angle would result in the maximum horizontal range. We used the value of gravity, $g=9.81 m/s^2$, given by our textbook (Tipler and Mosca).
+        
+        According to our hypothesis, this projectile should follow a parabolic path, modeled by the following functions \cite{tipler}:
+\begin{align}
+x(t) &= v \cos(\theta) t  \\ %$ (Tipler and Mosca, ch. 3)
+y(t) &= (-gt^2/2)-vt(sin(\theta))+h_0 %$ (Tipler and Mosca, ch. 3)
+\end{align}
+
+        By solving these equations for the distance the marble has traveled (range) by the time it hits the ground ($y(t) = 0$), we can create a model to relate range to the angle of the cannon \cite{tipler}:
+\begin{equation}
+\text{range} = v^2(\sin(2\theta)/g%$ (Tipler and Mosca, ch. 3)
+\end{equation}
+
+         The goal of our experiment was to verify that this equation is a valid relationship between launch angle and range.
+        
+        
+        
+        
+        
+        
+\section{Methods and materials}
+In our experiment, we had one person manning the angled PASCO ME-6825 Mini Launcher (PASCO Scientific, Roseville, California), one person watching how far the marble traveled before hitting the table, and one person recording the data into a table (see \cref{fig:1}). The angled marble cannon was constructed using one metal scaffold, one metal clamp, one marble shooter, one hex nut, one washer, and one screw. Other materials used include two meter sticks and a marble. To properly set up the angled marble cannon, the following steps were taken:
+    
+Place a metal scaffold on the edge of the table and use the metal clamp to keep it in place. Ensure that the vertical surface of the scaffold is perpendicular to the edge of a table.
+
+Place a hex nut halfway on a screw and place the screw in the hole of the vertical scaffold surface. Place a washer on the screw and attach the marble launcher to the screw.
+
+Place two meter sticks end-to-end on the table, starting at the head of the cannon. Ensure the meter sticks are measuring in meters.
+
+Perform three trials per each measure of angle. Increment angle measure by \ang{15} per trial, starting at \ang{0} and ending at \ang{90}.
+
+\begin{figure}
+\begin{center}
+\includegraphics[width=0.5\columnwidth]{figures/Screenshot 2026-12-04 9.33.32 AM.png}
+\end{center}
+\caption{Red = regression, Blue = initial formula, Green = fixed formula}
+\label{fig:my_graph}
+\end{figure}
+
+\begin{figure}
+\begin{center}
+\includegraphics[width=0.8\columnwidth]{figures/2026_12_04_0f6_Kleki.png}
+\end{center}
+\caption{Diagram of setup}
+\label{fig:placeholder}
+\end{figure}
+
+
+        
+
+
+
+
+
+
+
+\section{Results}
+
+\begin{table}
+\caption{Three trials of each angle and the average distance the marble reached before hitting the table}
+\label{tbl:1}
+\begin{center}
+\begin{tabular}{| c | c | c |}
+\hline
+\textbf{Angle, °} & \textbf{Trial 1{\tiny , m}} & \textbf{Trial 2{\tiny , m}} \\ \hline 
+0 & 0.36 & 0.40 \\ \hline
+15 & 0.75 & 0.75 \\ \hline
+30 & 0.82 & 0.79 \\ \hline
+45 & 0.95 & 0.96 \\ \hline
+60 & 0.81 & 0.80 \\ \hline
+75 & 0.38 & 0.39 \\ \hline
+90 & 0 & 0 \\ \hline
+\end{tabular}
+\begin{tabular}{| c | c |}
+\hline
+\textbf{Trial 3{\tiny , m}} & \textbf{Mean{\tiny , m}} \\ \hline
+0.43 & 0.3966 \\ \hline
+0.75 & 0.75 \\ \hline
+0.81 & 0.8066 \\ \hline
+0.98 & 0.9633 \\ \hline
+0.79 & 0.80 \\ \hline
+0.40 & 0.39 \\ \hline
+0.02 & 0.0066 \\ \hline
+\end{tabular}
+\end{center}
+\end{table}
+  
+The average range of the cannon at each angle was calculated and it was determined that the optimal angle to maximize range  is 45 degrees. We used the average of the trials instead of each individual one to mitigate any inconsistencies within each trial, in order to achieve results that could more accurately test our hypothesis.
+
+After testing several different regression models, we determined that a sinusoidal regression yielded the highest $R^2$ value, meaning it was the most accurate model for our data. After running this regression using the Desmos Graphing Calculator, we obtained the following model:
+\begin{equation}
+\text{range} = 174.89sin(0.021x+0.76)-82.02
+\end{equation}
+where $x$ is the angle of the cannon. This initial velocity of the cannon was calculated to be about \qty{26.5}{\meter\per\second}. Using this velocity, we compared the graphs of our regression to the hypothesized relationship and concluded that our data did not fit the predicted trend.
+
+Raw data and analyses are available at \url{https://www.desmos.com/calculator/vj111gr2ty}.
+
+
+
+
+
+
+
+
+
+
+\section{Discussion}
+The goal of this experiment was to find the relationship between cannon angle and range. Our results show the optimal angle for maximizing range is roughly 45 degrees, as it has the highest average launch distance, and the highest distances across all 3 trials. This is consistent with Tartaglia's proof. However, our data does not fit with Tartaglia's predicted path for projectiles. The marbles we fired moved at a relatively constant horizontal velocity, while Tartaglia predicted that the horizontal velocity would decrease to 0 after the maximum height is reached. In addition, our data does not model our hypothesized function, since it was skewed to have a range higher than anticipated with lower cannon angles. We later learned that our initial hypothesis was incorrect.
+
+We had failed to account for the initial height of the cannon, which was the cause of our skewed data. At an angle of $0^\circ$, our expected range would be 0 meters, but since our cannon has an initial height of 0.085m at $\theta$=0, we had a range of 0.3966m. In solving for the hypothesized range formula, we neglected the initial height of the cannon, meaning we assumed $h_0$ would always be 0 and we did not account for it. This is most likely what caused the inaccuracies in this initial formula. Recalculating the range model without neglecting $h_0$, we created the following equation \cite{tipler}: 
+\begin{equation}
+\text{range} 
+=
+(v_0 \cos{\theta}/g)(v_0 \sin{\theta}+\sqrt{(v_0 \sin{\theta})^2 + 2gh})
+\end{equation}
+
+\begin{figure}
+\begin{center}
+\includegraphics[width=0.5\columnwidth]{figures/bigIntro_Images5.jpg}
+\end{center}
+\caption{Graph of Tartaglia's Theory of Projectile Motion from (Tartaglia, bk. 1, fol. 7v)}
+\label{fig:5}
+\end{figure}
+
+In addition, there were some deviations in our results from what was expected from the new formula. Ideally, every trial with the same angle would have resulted in the same distance. This was not the case for our experiment though. These differences may have been caused by the fact that it was difficult to figure out the specific point at which the marble hit the table due to how fast it was traveling. The angles were also likely not exact due to human error. This would have caused the 90 degree launch, which should have traveled \qty{0}{\meter}, to travel \qty{0.02}{\meter}. Overall, these results still show a relatively accurate model of projectile motion when launched at different angles. 
+
+
+%\begin{figure}
+%\begin{center}
+%\includegraphics[width=0.5\textwidth]{bigIntro_Images5.jpg}
+%\end{center}
+%\caption{This figure has no caption??? and it duplicates the previous one?}
+%\label{fig:6}
+%\end{figure}
+
+
+
+
+
+\section{Acknowledgments}
+%We would like to thank Dr. Dennis Evangelista for supplying us with the materials necesssary to conduct this lab, 
+We thank several anonymous reviewers for their helpful comments. NK constructed the cannon apparatus, wrote the methods and materials, wrote part of the discussion, and revised the paper. AF recorded the data, calculated the model, and wrote the introduction. AS measured the data, wrote the abstract, and wrote the conclusion.
+
+
+
+
+
+
+
+
+
+
+\bibliography{example.bib}
+
+%\begin{thebibliography}{9}
+%\bibitem{tartaglia}
+%Tartaglia, Niccolò. ``La nova scientia de Nicolo Tartaglia: con una gionta al terzo libro.'' Venice, Curzio Troiano Navò, 1558.
+
+%\bibitem{tipler}
+%Tipler, Paul A., and Gene Mosca. ``Physics for Scientists and Engineers.'' 5th ed., vol. 1, W. H. %Freeman and Company, 2004.
+%\end{thebibliography}
+
+% Raw data available here: 
+%  https://www.desmos.com/calculator/vj111gr2ty
+
+
+
+
+\end{document}

@@ -1,0 +1,138 @@
+\documentclass{article}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{multicol}
+\title{Predicting Projectile Motion Using Marble Launchers}
+\author{Andrew Feinstein, Aaditya Shettigar, Nikitas Komnenos}
+\date{September 2026}
+
+\renewcommand{\thesection}{\Roman{section}}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract} %I moved what we had for intro to abstract, because i felt like it fit more - AF
+    Projectiles are used in many aspects of daily life. Things such as firearms, cannons, and arrows have been used for long periods of time, so a way to predict the motion of a bullet or other projectile would be very helpful for future reference. This led people such as Tartaglia to create models to determine how these projectiles would travel, resulting in his model In this lab, we tested shooting marbles at different angles in order to find the most optimal angle measure -- which we found to be about 45° -- that resulted in the greatest distance traveled.
+\end{abstract}
+
+\begin{multicols}{2}
+\section{Introduction}
+        Projectile motion is the two dimensional movement of an object launched into the air. As projectiles have been used in many ways for centuries, people have naturally attempted to predict their path of motion. One of those people was Tartaglia (Tartaglia, bk. 1, fol. 7v), who predicted that a 45° launch angle would result in the maximum horizontal range. We used the value of gravity, $g=9.81 m/s^2$, given by our textbook (Tipler and Mosca).
+        
+        According to our hypothesis, this projectile should follow a parabolic path, modeled by the following functions:
+
+            1) $x(t) = v(cos(\theta))t$ (Tipler and Mosca, ch. 3)
+            
+            2) $y(t) = (-gt^2/2)-vt(sin(\theta))+h_0$ (Tipler and Mosca, ch. 3)
+
+        By solving these equations for the distance the marble has traveled (range) by the time it hits the ground (y(t) = 0), we can create a model to relate range to the angle of the cannon (eq. 3):
+
+            3) $range = v^2(sin(2\theta)/g$ (Tipler and Mosca, ch. 3)
+
+         The goal of our experiment was to verify that this equation is a valid relationship between launch angle and range.
+        
+\section{\large Methods and Materials}
+In our experiment, we had one person manning the angled PASCO ME-6825 Mini Launcher (PASCO Scientific, Roseville, California), one person watching how far the marble traveled before hitting the table, and one person recording the data into a table (see fig. 1). 
+The angled marble cannon was constructed using one metal scaffold, one metal clamp, one marble shooter, one hex nut, one washer, and one screw. Other materials used include two meter sticks and a marble. To properly set up the angled marble cannon, the following steps were taken:
+    
+Place a metal scaffold on the edge of the table and use the metal clamp to keep it in place. Ensure that the vertical surface of the scaffold is perpendicular to the edge of a table.
+
+Place a hex nut halfway on a screw and place the screw in the hole of the vertical scaffold surface. Place a washer on the screw and attach the marble launcher to the screw.
+
+Place two meter sticks end-to-end on the table, starting at the head of the cannon. Ensure the meter sticks are measuring in meters.
+
+Perform three trials per each measure of angle. Increment angle measure by 15° per trial, starting at 0° and ending at 90°.
+\end{multicols}
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.5\textwidth]{Screenshot 2026-12-04 9.33.32 AM.png}
+\begin{figure}
+        \centering
+        \includegraphics[width=1\linewidth]{2026_12_04_0f6_Kleki.png}
+        \caption{Diagram of setup}
+        \label{fig:placeholder}
+    \end{figure}
+        \caption{Red = regression, Blue = initial formula, Green = fixed formula
+    }
+    \label{fig:my_graph}
+\end{figure}
+\begin{multicols}{2}
+
+
+\section{Results}
+TABLE I. Three trials of each angle and the average distance the marble reached before hitting the table  \\ \\
+\begin{tabular}{| c | c | c |}
+\hline
+\textbf{Angle, °} & \textbf{Trial 1{\tiny , m}} & \textbf{Trial 2{\tiny , m}} \\ \hline 
+0 & 0.36 & 0.40 \\ \hline
+15 & 0.75 & 0.75 \\ \hline
+30 & 0.82 & 0.79 \\ \hline
+45 & 0.95 & 0.96 \\ \hline
+60 & 0.81 & 0.80 \\ \hline
+75 & 0.38 & 0.39 \\ \hline
+90 & 0 & 0 \\ \hline
+\end{tabular}
+\begin{tabular}{| c | c |}
+\hline
+\textbf{Trial 3{\tiny , m}} & \textbf{Mean{\tiny , m}} \\ \hline
+0.43 & 0.3966 \\ \hline
+0.75 & 0.75 \\ \hline
+0.81 & 0.8066 \\ \hline
+0.98 & 0.9633 \\ \hline
+0.79 & 0.80 \\ \hline
+0.40 & 0.39 \\ \hline
+0.02 & 0.0066 \\ \hline
+\end{tabular}
+  \\ 
+  \\
+  
+The average range of the cannon at each angle was calculated and it was determined that the optimal angle to maximize range  is 45 degrees. We used the average of the trials instead of each individual one to mitigate any inconsistencies within each trial, in order to achieve results that could more accurately test our hypothesis.
+
+After testing several different regression models, we determined that a sinusoidal regression yielded the highest $R^2$ value, meaning it was the most accurate model for our data. After running this regression using the Desmos Graphing Calculator, we obtained the following model:
+
+    4) $range = 174.89sin(0.021x+0.76)-82.02$
+
+    where x is the angle of the cannon. This initial velocity of the cannon was calculated to be about 26.5 meters per second. Using this velocity, we compared the graphs of our regression to the hypothesized relationship and concluded that our data did not fit the predicted trend.
+
+\section{Discussion}
+
+The goal of this experiment was to find the relationship between cannon angle and range. Our results show the optimal angle for maximizing range is roughly 45 degrees, as it has the highest average launch distance, and the highest distances across all 3 trials. This is consistent with Tartaglia's proof. However, our data does not fit with Tartaglia's predicted path for projectiles. The marbles we fired moved at a relatively constant horizontal velocity, while Tartaglia predicted that the horizontal velocity would decrease to 0 after the maximum height is reached. In addition, our data does not model our hypothesized function, since it was skewed to have a range higher than anticipated with lower cannon angles. We later learned that our initial hypothesis was incorrect.
+
+We had failed to account for the initial height of the cannon, which was the cause of our skewed data. At an angle of $0^\circ$, our expected range would be 0 meters, but since our cannon has an initial height of 0.085m at $\theta$=0, we had a range of 0.3966m. In solving for the hypothesized range formula, we neglected the initial height of the cannon, meaning we assumed $h_0$ would always be 0 and we did not account for it. This is most likely what caused the inaccuracies in this initial formula. Recalculating the range model without neglecting $h_0$, we created the following equation: 
+
+5) $range = $
+
+$(v_0cos\theta/g)*(v_0sin\theta+\sqrt{(v_0sin\theta)^2+2gh})$ (Tipler and Mosca, ch. 3)
+\end{multicols}
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.5\textwidth]{bigIntro_Images5.jpg}
+    \caption{Graph of Tartaglia's Theory of Projectile Motion \\ (Tartaglia, bk. 1, fol. 7v)
+    }
+\end{figure}
+\begin{multicols}{2}
+
+In addition, there were some deviations in our results from what was expected from the new formula. Ideally, every trial with the same angle would have resulted in the same distance. This was not the case for our experiment though. These differences may have been caused by the fact that it was difficult to figure out the specific point at which the marble hit the table due to how fast it was traveling. The angles were also likely not exact due to human error. This would have caused the 90 degree launch, which should have traveled 0 m, to travel 0.02 m. Overall, these results still show a relatively accurate model of projectile motion when launched at different angles. 
+\end{multicols}
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.5\textwidth]{bigIntro_Images5.jpg}
+\end{figure}
+\begin{multicols}{2}
+\section{Acknowledgments}
+We would like to thank Dr. Dennis Evangelista for supplying us with the materials necesssary to conduct this lab, we would like to thank and several anonymous reviewers who helped with revisions. NK constructed the cannon apparatus, wrote the methods and materials, wrote part of the discussion, and revised the paper. AF recorded the data, calculated the model, and wrote the introduction. AS measured the data, wrote the abstract, and wrote the conclusion.
+
+\begin{thebibliography}{9}
+\bibitem{tartaglia}
+Tartaglia, Niccolò. ``La nova scientia de Nicolo Tartaglia: con una gionta al terzo libro.'' Venice, Curzio Troiano Navò, 1558.
+
+\bibitem{tipler}
+Tipler, Paul A., and Gene Mosca. ``Physics for Scientists and Engineers.'' 5th ed., vol. 1, W. H. Freeman and Company, 2004.
+\end{thebibliography}
+
+ Raw data available here: 
+ 
+ https://www.desmos.com/calculator/vj111gr2ty
+\end{multicols}
+
+\end{document}
