@@ -97,7 +97,8 @@ Projectiles are used in many aspects of daily life. Things such as firearms, can
 
 
 \section{Introduction}
-Projectile motion is the two dimensional movement of an object launched into the air. As projectiles have been used in many ways for centuries, people have naturally attempted to predict their path of motion. One of those people was Tartaglia (Tartaglia, bk. 1, fol. 7v), who predicted that a \ang{45} launch angle would result in the maximum horizontal range. We used the value of gravity, $g=\qty{9.81}{\meter\per\second\squared}$ \cite{tipler}.
+Projectile motion is the two dimensional movement of an object launched into the air. As projectiles have been used in many ways for centuries, people have naturally attempted to predict their path of motion. One of those people was Tartaglia \cite{tartaglia:1550:nova} %(Tartaglia, bk. 1, fol. 7v),
+who predicted that a \ang{45} launch angle would result in the maximum horizontal range. We used the value of gravity, $g=\qty{9.81}{\meter\per\second\squared}$ \cite{tipler}.
         
 According to our hypothesis, this projectile should follow a parabolic path, modeled by the following functions \cite{tipler}:
 \begin{align}
@@ -143,6 +144,8 @@ Perform three trials per each measure of angle. Increment angle measure by \ang{
 \label{fig:placeholder}
 \end{figure}
 
+Analyses and regressions were carried out in Desmos \cite{desmos}. Raw data are available at \url{https://www.desmos.com/calculator/vj111gr2ty}. \textbf{Really needs to explain what desmos was used for.}
+
 
         
 
@@ -183,15 +186,14 @@ Perform three trials per each measure of angle. Increment angle measure by \ang{
 \end{center}
 \end{table}
   
-The average range of the cannon at each angle was calculated and it was determined that the optimal angle to maximize range  is 45 degrees. We used the average of the trials instead of each individual one to mitigate any inconsistencies within each trial, in order to achieve results that could more accurately test our hypothesis.
+The average range of the cannon at each angle was calculated and it was determined that the optimal angle to maximize range  is \ang{45}. We used the average of the trials instead of each individual one to mitigate any inconsistencies within each trial, in order to achieve results that could more accurately test our hypothesis.
 
-After testing several different regression models, we determined that a sinusoidal regression yielded the highest $R^2$ value, meaning it was the most accurate model for our data. After running this regression using the Desmos Graphing Calculator, we obtained the following model:
+After testing several different regression models, we determined that a sinusoidal regression yielded the highest $R^2$ value, meaning it was the most accurate model for our data. After running this regression using the Desmos Graphing Calculator \cite{desmos}, we obtained the following model:
 \begin{equation}
 \text{range} = 174.89 \sin(0.021x+0.76)-82.02
 \end{equation}
 where $x$ is the angle of the cannon. This initial velocity of the cannon was calculated to be about \qty{26.5}{\meter\per\second}. Using this velocity, we compared the graphs of our regression to the hypothesized relationship and concluded that our data did not fit the predicted trend.
 
-Raw data and analyses are available at \url{https://www.desmos.com/calculator/vj111gr2ty}.
 
 
 
@@ -216,7 +218,7 @@ We had failed to account for the initial height of the cannon, which was the cau
 \begin{center}
 \includegraphics[width=0.5\columnwidth]{figures/bigIntro_Images5.jpg}
 \end{center}
-\caption{Graph of Tartaglia's Theory of Projectile Motion from (Tartaglia, bk. 1, fol. 7v)}
+\caption{Graph of Tartaglia's Theory of Projectile Motion from \cite{tartaglia:1550:nova}, book 1, folio 7v.}
 \label{fig:5}
 \end{figure}
 
@@ -248,7 +250,7 @@ We thank several anonymous reviewers for their helpful comments. NK constructed 
 
 
 
-\bibliography{example.bib}
+\bibliography{tartaglia.bib}
 
 %\begin{thebibliography}{9}
 %\bibitem{tartaglia}
