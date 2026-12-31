@@ -38,7 +38,7 @@ pdfauthor={Andrew Feinstein, Aaditya Shettigar, Nikitas Komnenos}, % full author
 \usepackage{fancyhdr}
 \pagestyle{fancy}
 \fancyhf{}
-\fancyhead[RE,RO]{J S\&E \textbf{3}, xx--xx (2027)} % FOR EDITOR ONLY
+\fancyhead[RE,RO]{J S\&E \textbf{3}, 4--5 (2027)} % FOR EDITOR ONLY
 \fancyhead[LO]{Feinstein \emph{et al}} % if many authors
 %\fancyhead[LO]{John and Dee} % if short enough to list all authors
 \fancyhead[LE]{Predicting projectile motion} % full or short title depending on what fits
@@ -47,7 +47,7 @@ pdfauthor={Andrew Feinstein, Aaditya Shettigar, Nikitas Komnenos}, % full author
 \fancyfoot[C]{\thepage}
 \fancypagestyle{mytitlepage}{
 \fancyhf{}
-\fancyhead[C]{Journal of Science \& Engineering \textbf{3}, xx--xx (2027)} % FOR EDITOR ONLY
+\fancyhead[C]{Journal of Science \& Engineering \textbf{3}, 4--5 (2027)} % FOR EDITOR ONLY
 \fancyfoot[C]{\thepage}
 \fancyfoot[L]{\scriptsize\copyright\ 2027 J S\&E \href{https://creativecommons.org/licenses/by-nc/4.0/}{CC-BY-NC 4.0}}
 }
@@ -67,16 +67,16 @@ pdfauthor={Andrew Feinstein, Aaditya Shettigar, Nikitas Komnenos}, % full author
 % For S&E authors
 \affiliation{Science \& Engineering Magnet Program, \href{https://manalapan.frhsd.com/}{Manalapan High School}, Englishtown, NJ 07726 USA}
 %\date{\today}
-\received{13 May 2026} % FOR EDITOR USE ONLY
+\received{19 October 2026} % FOR EDITOR USE ONLY
 %\revised[revised~]{13 May 2026} % FOR EDITOR USE ONLY
-\accepted[accepted~]{13 May 2026} % FOR EDITOR USE ONLY
-\published[published~]{13 May 2026} % FOR EDITOR USE ONLY
+\accepted[accepted~]{30 December 2026} % FOR EDITOR USE ONLY
+\published[published~]{xx January 2026} % FOR EDITOR USE ONLY
 
 
 
 % AUTHORS PUT YOUR MANUSCRIPT IN BELOW HERE
 \begin{abstract}
-    Projectiles are used in many aspects of daily life. Things such as firearms, cannons, and arrows have been used for long periods of time, so a way to predict the motion of a bullet or other projectile would be very helpful for future reference. This led people such as Tartaglia to create models to determine how these projectiles would travel, resulting in his model In this lab, we tested shooting marbles at different angles in order to find the most optimal angle measure -- which we found to be about \ang{45} -- that resulted in the greatest distance traveled.
+Projectiles are used in many aspects of daily life. Things such as firearms, cannons, and arrows have been used for long periods of time, so a way to predict the motion of a bullet or other projectile would be very helpful for future reference. This led people such as Tartaglia to create models to determine how these projectiles would travel, resulting in his model In this lab, we tested shooting marbles at different angles in order to find the most optimal angle measure -- which we found to be about \ang{45} -- that resulted in the greatest distance traveled.
 
 %\vspace{1em} % Add space before DOI
 %\noindent DOI: \href{https://doi.org/10.64804/xxxxxx}{10.64808/xxxxxx}
@@ -91,21 +91,25 @@ pdfauthor={Andrew Feinstein, Aaditya Shettigar, Nikitas Komnenos}, % full author
 \blfootnote{\\\emph{Published by the Journal of Science \& Engineering under the terms of the \href{https://creativecommons.org/licenses/by-nc/4.0/}{Creative Commons Attribution-NonCommercial 4.0 International} license. Further distribution of this work must maintain attribution to the author(s) and the published article's title, journal citation, and DOI.}}
 
 %The current column width is \the\columnwidth
+
+
+
+
+
 \section{Introduction}
-        Projectile motion is the two dimensional movement of an object launched into the air. As projectiles have been used in many ways for centuries, people have naturally attempted to predict their path of motion. One of those people was Tartaglia (Tartaglia, bk. 1, fol. 7v), who predicted that a \ang{45} launch angle would result in the maximum horizontal range. We used the value of gravity, $g=9.81 m/s^2$, given by our textbook (Tipler and Mosca).
+Projectile motion is the two dimensional movement of an object launched into the air. As projectiles have been used in many ways for centuries, people have naturally attempted to predict their path of motion. One of those people was Tartaglia (Tartaglia, bk. 1, fol. 7v), who predicted that a \ang{45} launch angle would result in the maximum horizontal range. We used the value of gravity, $g=\qty{9.81}{\meter\per\second\squared}$ \cite{tipler}.
         
-        According to our hypothesis, this projectile should follow a parabolic path, modeled by the following functions \cite{tipler}:
+According to our hypothesis, this projectile should follow a parabolic path, modeled by the following functions \cite{tipler}:
 \begin{align}
-x(t) &= v \cos(\theta) t  \\ %$ (Tipler and Mosca, ch. 3)
-y(t) &= (-gt^2/2)-vt(sin(\theta))+h_0 %$ (Tipler and Mosca, ch. 3)
+x(t) &= v \cos(\theta) t,  \\ %$ (Tipler and Mosca, ch. 3)
+y(t) &= (-gt^2/2)-vt(sin(\theta))+h_0. %$ (Tipler and Mosca, ch. 3)
 \end{align}
-
-        By solving these equations for the distance the marble has traveled (range) by the time it hits the ground ($y(t) = 0$), we can create a model to relate range to the angle of the cannon \cite{tipler}:
+By solving these equations for the distance the marble has traveled (range) by the time it hits the ground ($y(t) = 0$), we can create a model to relate range to the angle of the cannon \cite{tipler}:
 \begin{equation}
-\text{range} = v^2(\sin(2\theta)/g%$ (Tipler and Mosca, ch. 3)
+\text{range} = \dfrac{v^2 \sin(2\theta)}{g}. %$ (Tipler and Mosca, ch. 3)
+\label{eq:range}
 \end{equation}
-
-         The goal of our experiment was to verify that this equation is a valid relationship between launch angle and range.
+The goal of our experiment was to verify that \cref{eq:range} is a valid relationship between launch angle and range.
         
         
         
@@ -183,7 +187,7 @@ The average range of the cannon at each angle was calculated and it was determin
 
 After testing several different regression models, we determined that a sinusoidal regression yielded the highest $R^2$ value, meaning it was the most accurate model for our data. After running this regression using the Desmos Graphing Calculator, we obtained the following model:
 \begin{equation}
-\text{range} = 174.89sin(0.021x+0.76)-82.02
+\text{range} = 174.89 \sin(0.021x+0.76)-82.02
 \end{equation}
 where $x$ is the angle of the cannon. This initial velocity of the cannon was calculated to be about \qty{26.5}{\meter\per\second}. Using this velocity, we compared the graphs of our regression to the hypothesized relationship and concluded that our data did not fit the predicted trend.
 
@@ -199,9 +203,9 @@ Raw data and analyses are available at \url{https://www.desmos.com/calculator/vj
 
 
 \section{Discussion}
-The goal of this experiment was to find the relationship between cannon angle and range. Our results show the optimal angle for maximizing range is roughly 45 degrees, as it has the highest average launch distance, and the highest distances across all 3 trials. This is consistent with Tartaglia's proof. However, our data does not fit with Tartaglia's predicted path for projectiles. The marbles we fired moved at a relatively constant horizontal velocity, while Tartaglia predicted that the horizontal velocity would decrease to 0 after the maximum height is reached. In addition, our data does not model our hypothesized function, since it was skewed to have a range higher than anticipated with lower cannon angles. We later learned that our initial hypothesis was incorrect.
+The goal of this experiment was to find the relationship between cannon angle and range. Our results show the optimal angle for maximizing range is roughly \ang{45}, as it has the highest average launch distance, and the highest distances across all three trials. This is consistent with Tartaglia's proof. However, our data does not fit with Tartaglia's predicted path for projectiles. The marbles we fired moved at a relatively constant horizontal velocity, while Tartaglia predicted that the horizontal velocity would decrease to zeo after the maximum height is reached. In addition, our data does not model our hypothesized function, since it was skewed to have a range higher than anticipated with lower cannon angles. We later learned that our initial hypothesis was incorrect.
 
-We had failed to account for the initial height of the cannon, which was the cause of our skewed data. At an angle of $0^\circ$, our expected range would be 0 meters, but since our cannon has an initial height of 0.085m at $\theta$=0, we had a range of 0.3966m. In solving for the hypothesized range formula, we neglected the initial height of the cannon, meaning we assumed $h_0$ would always be 0 and we did not account for it. This is most likely what caused the inaccuracies in this initial formula. Recalculating the range model without neglecting $h_0$, we created the following equation \cite{tipler}: 
+We had failed to account for the initial height of the cannon, which was the cause of our skewed data. At an angle of \ang{0}, our expected range would be \qty{0}{\meter}, but since our cannon has an initial height of \qty{0.085}{\meter} at $\theta=\ang{0}$, we had a range of \qty{0.3966}{\meter}. In solving for the hypothesized range formula, we neglected the initial height of the cannon, meaning we assumed $h_0$ would always be 0 and we did not account for it. This is most likely what caused the inaccuracies in this initial formula. Recalculating the range model without neglecting $h_0$, we created the following equation \cite{tipler}: 
 \begin{equation}
 \text{range} 
 =
